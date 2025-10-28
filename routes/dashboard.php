@@ -1,16 +1,17 @@
 <?php
 
+use App\Http\Controllers\Dashboard\ArtikelController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\DataController;
-use App\Http\Controllers\Dashboard\DataPengiriman;
-use App\Http\Controllers\Dashboard\DataPicController;
-use App\Http\Controllers\Dashboard\DataKurirController;
+use App\Http\Controllers\Dashboard\KategoriController;
+use App\Http\Controllers\Dashboard\PenulisController;
 
-Route::get('/', [DataController::class, 'index'])->name('index');
-
-Route::prefix('dashboard')->name('dashboard.')->group(function(){
-    Route::resource('/data-pengiriman', DataPengiriman::class);
-    Route::get('/daerah', [DataPengiriman::class, 'daerah'])->name('daerah');
-    Route::resource('/data-kurir', DataKurirController::class);
-    Route::resource('/data-pic', DataPicController::class);
-});
+Route::prefix('dashboard')
+    ->name('dashboard.')
+    ->middleware('auth') 
+    ->group(function () {
+        Route::get('/', [DataController::class, 'index'])->name('index');
+        Route::resource('/penulis', PenulisController::class);
+        Route::resource('/artikel', ArtikelController::class);
+        Route::resource('/kategori', KategoriController::class);
+    });

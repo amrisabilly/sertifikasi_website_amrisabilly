@@ -6,58 +6,43 @@
     <section class="h-full flex flex-col max-h-[95vh] w-full py-5 pt-10">
         <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900">
-                Dashboard <span class="">
-                    Dropshiper
+                Dashboard <span class="text-blue-600">
+                    Pojok Coding
                 </span>
             </h1>
             <p class="mt-2 text-gray-500 text-base">
-                Fitur ini digunakan untuk menampilkan statistik data, jumlah barang dan pengguna.
+                Portal artikel coding, framework, dan teknologi terkini untuk para developer.
             </p>
         </div>
 
         <!-- Card Section -->
-        <div class="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <!-- Card Data -->
+        <div class="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+            <!-- Card Artikel -->
             <div class="flex h-[150px] flex-col justify-between rounded-xl bg-white p-4 shadow">
                 <span class="text-left text-[18px] font-semibold text-gray-800">
-                    Data Pengiriman
+                    Total Artikel
                 </span>
                 <div class="mt-auto flex items-center justify-between">
                     <span class="text-[33px] font-bold">
-                        {{ $totalPengiriman }}
+                        {{ $totalArtikel }}
                     </span>
-                    <div class="flex h-[64px] w-[64px] items-center justify-center rounded-xl bg-[#879FFF]/10">
-                        <i class='bx bx-package text-3xl text-[#879FFF]'></i>
+                    <div class="flex h-[64px] w-[64px] items-center justify-center rounded-xl bg-[#4F46E5]/10">
+                        <i class='bx bx-file-blank text-3xl text-[#4F46E5]'></i>
                     </div>
                 </div>
             </div>
 
-            <!-- Card User -->
+            <!-- Card Penulis -->
             <div class="flex h-[150px] flex-col justify-between rounded-xl bg-white p-4 shadow">
                 <span class="text-left text-[20px] font-semibold text-gray-800">
-                    Total Kurir
+                    Total Penulis
                 </span>
                 <div class="mt-auto flex items-center justify-between">
                     <span class="text-[33px] font-bold">
-                        {{ $totalKurir }}
+                        {{ $totalPenulis }}
                     </span>
-                    <div class="flex h-[64px] w-[64px] items-center justify-center rounded-xl bg-[#879FFF]/10">
-                        <i class='bx bx-user text-3xl text-[#879FFF]'></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card Produk -->
-            <div class="flex h-[150px] flex-col justify-between rounded-xl bg-white p-4 shadow">
-                <span class="text-left text-[20px] font-semibold text-gray-800">
-                    Total <span class="italic">PIC</span> 
-                </span>
-                <div class="mt-auto flex items-center justify-between">
-                    <span class="text-[33px] font-bold">
-                        {{ $totalPIC }}
-                    </span>
-                    <div class="flex h-[64px] w-[64px] items-center justify-center rounded-xl bg-[#879FFF]/10">
-                        <i class='bx bx-user-check text-3xl text-[#879FFF]'></i>
+                    <div class="flex h-[64px] w-[64px] items-center justify-center rounded-xl bg-[#059669]/10">
+                        <i class='bx bx-user-circle text-3xl text-[#059669]'></i>
                     </div>
                 </div>
             </div>
@@ -67,12 +52,12 @@
         <div class="flex flex-1 flex-col rounded-lg bg-white shadow p-5">
             {{-- Header dengan Judul dan Dropdown Tahun --}}
             <div class="mb-2 flex justify-between items-center">
-                <h3 class="text-lg font-semibold text-gray-800">Statistik Pengiriman Bulanan</h3>
+                <h3 class="text-lg font-semibold text-gray-800">Statistik Publikasi Artikel Bulanan</h3>
                 <select id="yearSelector"
                     class="rounded-lg border text-xs focus:outline-none focus:ring focus:ring-blue-300">
-                    <option value="2026" >2026</option>
+                    <option value="2026">2026</option>
                     <option value="2025" selected>2025</option>
-                    <option value="2024" >2024</option>
+                    <option value="2024">2024</option>
                 </select>
             </div>
 
@@ -82,8 +67,9 @@
             </div>
         </div>
 
+        {{-- Data statistik akan ditampilkan di sini ketika sudah tersedia --}}
         {{-- <pre>
-            {{ json_encode($statistikPengiriman, JSON_PRETTY_PRINT) }}
+            {{ json_encode($statistikArtikel, JSON_PRETTY_PRINT) }}
         </pre> --}}
     </section>
 @endsection
@@ -91,52 +77,34 @@
 @section('script')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // Data dummy untuk chart
-        const chartData = @json($statistikPengiriman);
-
-        const allCategories = ["Pengiriman", "Produk"];
+        // Data statistik dari controller (jumlah artikel per bulan)
+        const statistikArtikel = @json($statistikArtikel);
+        const tahun = @json($tahun);
 
         const labels = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober',
             'November', 'Desember'
         ];
 
-        // Palet warna untuk setiap kategori
-        const colorPalette = [
-            'rgba(54, 162, 235, 0.6)',
-            'rgba(255, 99, 132, 0.6)',
-            'rgba(255, 206, 86, 0.6)',
-            'rgba(75, 192, 192, 0.6)'
-        ];
-
-        // Fungsi untuk membuat dataset berdasarkan tahun
-        function createDatasets(year) {
-            const dataForYear = chartData[year] || {};
-
-            return allCategories.map((category, index) => {
-                const monthlyData = labels.map((month) => {
-                    return dataForYear[month]?.[category] ?? 0;
-                });
-
-                return {
-                    label: category,
-                    data: monthlyData,
-                    backgroundColor: colorPalette[index % colorPalette.length],
-                    borderColor: colorPalette[index % colorPalette.length].replace('0.6', '1'),
-                    borderWidth: 2,
-                };
-            });
+        // Siapkan data artikel per bulan (isi 0 jika tidak ada)
+        const artikelPerBulan = [];
+        for (let i = 1; i <= 12; i++) {
+            artikelPerBulan.push(statistikArtikel[i] ?? 0);
         }
 
-        // Inisialisasi Grafik
         const ctx = document.getElementById('myChart').getContext('2d');
-        const yearSelector = document.getElementById('yearSelector');
-        const initialYear = yearSelector.value;
-
         const myChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: labels,
-                datasets: createDatasets(initialYear),
+                datasets: [{
+                    label: 'Artikel',
+                    data: artikelPerBulan,
+                    backgroundColor: 'rgba(79, 70, 229, 0.6)',
+                    borderColor: 'rgba(79, 70, 229, 1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                }]
             },
             options: {
                 responsive: true,
@@ -144,17 +112,24 @@
                 plugins: {
                     title: {
                         display: true,
-                        text: 'Laporan Bulanan Dropshiper',
+                        text: 'Laporan Bulanan Pojok Coding ' + tahun,
                         font: {
-                            size: 18
-                        }
+                            size: 18,
+                            weight: 'bold'
+                        },
+                        color: '#374151'
                     },
                     tooltip: {
                         mode: 'index',
-                        intersect: false
+                        intersect: false,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: '#e5e7eb',
+                        borderWidth: 1
                     },
                     legend: {
-                        position: 'top'
+                        display: false
                     },
                 },
                 scales: {
@@ -162,24 +137,49 @@
                         beginAtZero: true,
                         title: {
                             display: true,
-                            text: 'Jumlah'
+                            text: 'Jumlah',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
                         }
                     },
                     x: {
                         title: {
                             display: true,
-                            text: 'Bulan'
+                            text: 'Bulan',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
                         }
                     },
                 },
             },
         });
-
-        // Event Listener untuk Dropdown
-        yearSelector.addEventListener('change', function() {
-            const selectedYear = this.value;
-            myChart.data.datasets = createDatasets(selectedYear);
-            myChart.update();
-        });
     </script>
+
+    {{-- SweetAlert for login success --}}
+    @if (session('login_success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Login Berhasil',
+                    text: '{{ session('login_success') }}',
+                    timer: 2000,
+                    showConfirmButton: false,
+                    timerProgressBar: true,
+                });
+            });
+        </script>
+    @endif
 @endsection

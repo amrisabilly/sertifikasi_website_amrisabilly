@@ -8,8 +8,8 @@
         <div class="bg-white rounded-xl shadow-lg px-20 py-8">
             {{-- Header --}}
             <div class="text-center mb-8">
-                <div class="w-16 h-16 bg-[#879FFF] rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="bx bx-package text-2xl text-white"></i>
+                <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <img src="assets/images/landing/logo-pojok-koding.png" alt="">
                 </div>
                 <h2 class="text-2xl font-bold text-gray-900">Selamat Datang</h2>
                 <p class="text-gray-600 mt-2">Silakan masuk ke akun Anda</p>
@@ -59,27 +59,28 @@
                     @enderror
                 </div>
 
-                {{-- Remember Me --}}
-                <div class="flex items-center">
-                    <input type="checkbox" id="remember" name="remember"
-                        class="h-4 w-4 text-[#879FFF] focus:ring-[#879FFF] border-gray-300 rounded">
-                    <label for="remember" class="ml-2 block text-sm text-gray-700">
-                        Ingat saya
-                    </label>
-                </div>
-
                 {{-- Submit Button --}}
                 <button type="submit" id="submitBtn"
-                    class="w-full bg-[#879FFF] hover:bg-[#6B7EF7] text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2">
+                    class="w-full bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2">
                     <span id="submitText">Masuk</span>
                     <i class="bx bx-right-arrow-alt text-lg" id="submitIcon"></i>
                 </button>
             </form>
 
-            {{-- Footer --}}
+            {{-- Register Link --}}
             <div class="mt-6 text-center">
                 <p class="text-sm text-gray-600">
-                    © 2024 Dropshiper. Semua hak dilindungi.
+                    Belum punya akun?
+                    <a href="{{ route('auth.registrasi') }}" class="text-[#4F46E5] hover:underline font-medium">
+                        Daftar sekarang
+                    </a>
+                </p>
+            </div>
+
+            {{-- Footer --}}
+            <div class="mt-4 text-center">
+                <p class="text-sm text-gray-600">
+                    © 2024 Pojok Koding. Semua hak dilindungi.
                 </p>
             </div>
         </div>
@@ -92,5 +93,40 @@
             <span class="text-gray-700">Memproses login...</span>
         </div>
     </div>
-@endsection
 
+    {{-- SweetAlert for logout --}}
+    @if (session('logout_success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Logout Berhasil',
+                    text: '{{ session('logout_success') }}',
+                    timer: 2000,
+                    showConfirmButton: false,
+                    timerProgressBar: true,
+                });
+            });
+        </script>
+    @endif
+
+    {{-- SweetAlert for registration success --}}
+    @if (session('success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Registrasi Berhasil',
+                    text: '{{ session('success') }}',
+                    timer: 2000,
+                    showConfirmButton: false,
+                    timerProgressBar: true,
+                });
+            });
+        </script>
+    @endif
+@endsection

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>{{ $title }} - Naga Cargo Indonesia</title>
-    <link rel="shortcut icon" href="{{ asset('assets/images/old/logo-berbinar.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('assets/images/landing/logo-pojok-koding.png') }}" type="image/x-icon">
     <link href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" rel=" stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
@@ -26,25 +26,14 @@
 
 <body class="font-plusJakartaSans m-0 p-0">
 
-    @if ($active === 'Dashboard')
-        <div class="h-screen w-full flex select-none">
-            @include('moduls.dashboard.layouts.sidebar')
-            <main
-                class="my-1 pt-2 pb-2 px-10 flex-1 bg-gray-100 rounded-l-lg
-        transition duration-500 ease-in-out overflow-y-auto">
-                @yield('content-dashboard')
-            </main>
-        </div>
-    @endif
 
-    @if ($active === 'Login')
-        @yield('content')
-    @endif
+
+
+    @yield('content')
+
 
     {{-- @include('sweetalert::alert') --}}
 
-    <script src="{{ asset('assets/js/jquery.js') }}"></script>
-    <script src="{{ asset('assets/js/jquery.dataTables.min.js') }}"></script>
     <script>
         new DataTable('#example');
     </script>

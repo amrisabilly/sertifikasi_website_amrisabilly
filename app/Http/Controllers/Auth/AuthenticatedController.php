@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Admin;
+use Illuminate\Support\Facades\Validator;
 
 class AuthenticatedController extends Controller
 {
@@ -16,20 +16,38 @@ class AuthenticatedController extends Controller
 
     public function authenticate(Request $request)
     {
-        $credentials = $request->validate([
-            'username' => 'required|string',
-            'password' => 'required|string',
+        $validator = Validator::make($request->all(), [
+            'username' => 'required',
+            'password' => 'required',
+        ], [
+            'username.required' => 'Username wajib diisi',
+            'password.required' => 'Password wajib diisi',
         ]);
 
-        $admin = Admin::where('username', $credentials['username'])->first();
-
-        if ($admin && $credentials['password'] === $admin->password) {
-            Auth::login($admin);
-            return redirect()->intended('/'); // Rute pengalihan setelah login berhasil
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
         }
 
-        return back()->withErrors([
-            'username' => 'Login gagal. Periksa username dan password Anda.',
-        ]);
+        $credentials = $request->only('username', 'password');
+
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+            return redirect()->intended(route('dashboard.index'))->with('login_success', 'Anda berhasil login!');
+        }
+
+        return redirect()->back()
+            ->withErrors(['username' => 'Username atau password salah'])
+            ->withInput();
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('auth.login')->with('logout_success', 'Anda berhasil logout!');
     }
 }

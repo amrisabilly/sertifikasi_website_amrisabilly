@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
+use App\Models\Penulis;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -14,11 +15,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            DaerahSeeder::class,
-            UserSeeder::class,
-            AdminSeeder::class,
-            OrderSeeder::class,
-            OrderFotoSeeder::class,
+            PenulisSeeder::class,
+            KategoriSeeder::class,
+            ArtikelSeeder::class,
         ]);
     }
 }
